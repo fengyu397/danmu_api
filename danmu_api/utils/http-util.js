@@ -147,6 +147,7 @@ function pinnedNodeFetchAgent(parsedUrl) {
 let publicFetchAgent = null;
 let publicFetchAgentPromise = null;
 async function getPublicFetchAgent() {
+  return null; // Vercel Node fetch 与 undici Agent dispatcher 不兼容（invalid onError），降级为普通 fetch
   if (!publicFetchAgentPromise) {
     // undici 用于为 Node 原生 fetch 提供按已校验 IP 建连的连接器；不可用时降级为普通 fetch
     const undiciName = ['und', 'ici'].join('');
