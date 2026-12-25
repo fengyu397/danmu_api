@@ -183,6 +183,7 @@ function loadUndici() {
 }
 
 async function getPublicFetchAgent(ephemeralContainer = false) {
+  return null; // Vercel Node fetch 与 undici Agent dispatcher 不兼容，保留搜索补丁  
   const mod = await loadUndici();
   const AgentCtor = mod?.Agent || null;
   if (!AgentCtor) return null;
